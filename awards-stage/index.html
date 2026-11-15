@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = +(new URLSearchParams(location.search).get('w') || 1920), H = Math.round(W * 9 / 16);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const NAVY = new THREE.Color('#081634'), NAVY_DEEP = new THREE.Color('#040b1f');
+const GOLD = new THREE.Color('#ffb648'), GOLD_WARM = new THREE.Color('#ff9f2e');
+const TURQ = new THREE.Color('#19e3d6');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#01040c');
+scene.fog = new THREE.FogExp2(0x030a1c, 0.005);
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 300);
+
+// ---------- helpers ----------
+const anims = []; // {fn(t)}
+const emis = (color, intensity = 1) => new THREE.MeshStandardMaterial({ color: 0x000000, emissive: color, emissiveIntensity: intensity, roughness: 0.4, metalness: 0 });
+function box(w, h, d, mat, x, y, z, parent = scene) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent.add(m); return m; }
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+// ---------- floor (glossy reflective) ----------
+const mirror = new Reflector(new THREE.PlaneGeometry(200, 200), { clipBias: 0.003, textureWidth: W, textureHeight: H, color: 0x7888a8 });
+mirror.rotation.x = -Math.PI / 2; scene.add(mirror);
+const floorTint = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x050d22, roughness: 0.35, metalness: 0.6, transparent: true, opacity: 0.58 }));
+floorTint.rotation.x = -Math.PI / 2; floorTint.position.y = 0.005; scene.add(floorTint);
+
+// ---------- back wall & stage architecture ----------
+const wallMat = new THREE.MeshStandardMaterial({ color: NAVY, roughness: 0.75, metalness: 0.15, emissive: new THREE.Color('#0b2258'), emissiveIntensity: 0.35 });
+box(80, 40, 0.5, wallMat, 0, 20, -12);
+// recessed central panel (kept clean for title)
+const panelMat = new THREE.MeshStandardMaterial({ color: NAVY_DEEP, roughness: 0.55, metalness: 0.3, emissive: new THREE.Color('#0a2a5a'), emissiveIntensity: 0 });
+box(9.2, 10, 0.3, panelMat, 0, 6.6, -11.6);
+
+// stage platform + steps
+const deckMat = new THREE.MeshStandardMaterial({ color: 0x060f26, roughness: 0.18, metalness: 0.7 });
+box(30, 0.9, 10, deckMat, 0, 0.45, -6.5);
+box(22, 0.45, 1.4, deckMat, 0, 0.225, -0.8);
+box(18, 0.9, 1.4, deckMat, 0, 0.45, -1.4 - 0.6).scale.set(1, 1, 1);
+// turquoise LED edges on deck & steps
+const ledMats = [];
+function led(w, x, y, z, rotY = 0, h = 0.05) { const m = emis(TURQ, 0); ledMats.push(m); const b = box(w, h, 0.05, m, x, y, z); b.rotation.y = rotY; return b; }
+led(30, 0, 0.9, -1.48); led(22, 0, 0.45, -0.08); led(18, 0, 0.9, -1.3);
+
+// layered golden portal frames (proscenium tunnel)
+const frameMats = [];
+function frame(w, h, z, t, delay) {
+  const m = emis(GOLD, 0); frameMats.push({ m, delay });
+  const g = new THREE.Group();
+  box(w, t, t, m, 0, h, 0, g); box(t, h, t, m, -w / 2, h / 2, 0, g); box(t, h, t, m, w / 2, h / 2, 0, g);
+  g.position.set(0, 0.9, z); scene.add(g);
+  // navy architectural surround (thick jambs) behind gold line
+  const sm = new THREE.MeshStandardMaterial({ color: 0x0a1b40, roughness: 0.5, metalness: 0.4 });
+  box(2.2, h + 1.2, 0.6, sm, -w / 2 - 1.15, h / 2 + 0.6, -0.35, g); box(2.2, h + 1.2, 0.6, sm, w / 2 + 1.15, h / 2 + 0.6, -0.35, g);
+  box(w + 4.4, 1.2, 0.6, sm, 0, h + 0.6, -0.35, g);
+  return g;
+}
+frame(10, 10.5, -11.2, 0.09, 0.00);
+frame(14, 12.5, -9.2, 0.10, 0.10);
+frame(18.5, 14.5, -7.2, 0.11, 0.20);
+frame(23, 16.5, -5.2, 0.12, 0.30);
+
+// side pylons with turquoise verticals and gold slats
+for (const s of [-1, 1]) {
+  for (let i = 0; i < 3; i++) {
+    const x = s * (14.5 + i * 2.6), z = -3.5 - i * 2.2, h = 15 - i * 1.5;
+    box(1.4, h, 1.4, new THREE.MeshStandardMaterial({ color: 0x07132e, roughness: 0.4, metalness: 0.5 }), x, h / 2 + 0.9 * (i === 0 ? 0 : 0), z);
+    const m = emis(TURQ, 0); ledMats.push(m);
+    box(0.06, h - 1, 0.06, m, x - s * 0.72, h / 2, z + 0.72);
+    for (let k = 0; k < 5; k++) { const gm = emis(GOLD, 0); frameMats.push({ m: gm, delay: 0.35 + i * 0.05 + k * 0.02, scale: 0.6 }); box(1.5, 0.05, 0.05, gm, x, 2.5 + k * (h - 4) / 4, z + 0.73); }
+  }
+}
+// header arc of turquoise above portal
+const header = emis(TURQ, 0); ledMats.push(header); box(26, 0.06, 0.06, header, 0, 18.6, -5.0);
+
+// ---------- volumetric beams ----------
+const beamVS = `varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`;
+const beamFS = `uniform vec3 uColor; uniform float uI; varying float vY; varying vec3 vN; varying vec3 vV;
+void main(){ float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.6); float along = pow(vY, 1.3) * (0.25 + 0.75*smoothstep(0.0,0.15,vY)); gl_FragColor = vec4(uColor * uI * edge * along, 1.0); }`;
+function beam(from, to, radius, color, group) {
+  const len = from.distanceTo(to);
+  const geo = new THREE.CylinderGeometry(0.08, radius, len, 48, 1, true);
+  const mat = new THREE.ShaderMaterial({ uniforms: { uColor: { value: color.clone() }, uI: { value: 0 } }, vertexShader: beamVS, fragmentShader: beamFS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(geo, mat);
+  m.position.copy(from).add(to).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), to.clone().sub(from).normalize());
+  scene.add(m);
+  // source glow + floor pool
+  const src = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: color.clone(), transparent: true, blending: THREE.AdditiveBlending }));
+  src.position.copy(from); scene.add(src);
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(radius * 1.15, 64), new THREE.ShaderMaterial({ uniforms: { uColor: { value: color.clone() }, uI: { value: 0 } }, vertexShader: `varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`, fragmentShader: `uniform vec3 uColor; uniform float uI; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(1.0-clamp(d,0.0,1.0),2.2); gl_FragColor=vec4(uColor*uI*a,1.0);} `, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pool.rotation.x = -Math.PI / 2; pool.position.set(to.x, to.y + 0.02, to.z); scene.add(pool);
+  return { mat, src, pool, set(i) { mat.uniforms.uI.value = i * 0.09; pool.material.uniforms.uI.value = i * 0.3; src.material.color.copy(color).multiplyScalar(0.2 + 2 * i); src.visible = i > 0.01; } };
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const beams = [];
+// crossing gold side beams
+const sideDefs = [[-12, 22, -3, -4, 0.9, -5], [12, 22, -3, 4, 0.9, -5], [-7, 23, -1, 6, 0.9, -7.5], [7, 23, -1, -6, 0.9, -7.5], [-16, 21, -6, -9, 0.9, -8], [16, 21, -6, 9, 0.9, -8]];
+sideDefs.forEach((d, i) => beams.push({ b: beam(V(d[0], d[1], d[2]), V(d[3], d[4], d[5]), 1.5, i < 4 ? GOLD : GOLD_WARM), delay: 0.12 + (i % 3) * 0.08, peak: 1 }));
+// turquoise washes from the wings
+beams.push({ b: beam(V(-22, 18, -4), V(-6, 0.9, -9), 2.6, TURQ), delay: 0.05, peak: 0.55 });
+beams.push({ b: beam(V(22, 18, -4), V(6, 0.9, -9), 2.6, TURQ), delay: 0.05, peak: 0.55 });
+// hero centre spotlight
+const hero = beam(V(0, 24, -2.6), V(0, 0.92, -3.6), 2.6, new THREE.Color('#ffc766'));
+
+// ---------- real lights ----------
+scene.add(new THREE.HemisphereLight(0x2a55b0, 0x020610, 0.9));
+const keyLights = [];
+function spot(color, pos, target, angle, intensity) { const l = new THREE.SpotLight(color, 0, 0, angle, 0.6, 1.2); l.position.copy(pos); l.target.position.copy(target); scene.add(l, l.target); keyLights.push({ l, max: intensity }); return l; }
+spot(GOLD, V(-10, 20, 6), V(0, 6, -11), 0.35, 140);
+spot(GOLD, V(10, 20, 6), V(0, 6, -11), 0.35, 140);
+spot(TURQ, V(-20, 12, 2), V(-10, 6, -12), 0.45, 110);
+spot(TURQ, V(20, 12, 2), V(10, 6, -12), 0.45, 110);
+const heroLight = new THREE.SpotLight(0xffc766, 0, 0, 0.16, 0.5, 1.2); heroLight.position.set(0, 24, -2.6); heroLight.target.position.set(0, 0.9, -3.6); scene.add(heroLight, heroLight.target);
+
+// ---------- dust motes ----------
+const N = 1400, pts = new Float32Array(N * 3); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < N; i++) { pts[i * 3] = (rnd() - 0.5) * 34; pts[i * 3 + 1] = rnd() * 20 + 0.5; pts[i * 3 + 2] = -rnd() * 16 + 4; }
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+const dustMat = new THREE.PointsMaterial({ color: 0xffd9a0, size: 0.022, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+const dust = new THREE.Points(dustGeo, dustMat); scene.add(dust);
+
+// ---------- post ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.5, 0.82); composer.addPass(bloom);
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uFlare: { value: 0 } }, vertexShader: `varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uFlare; varying vec2 vUv;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*13.7) * 43758.5453); }
+  void main(){ vec2 c = vUv-0.5; float r = length(c*vec2(1.0,0.75));
+    vec3 col = vec3(texture2D(tDiffuse, vUv - c*0.0016).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv + c*0.0016).b);
+    // anamorphic horizontal streak from hero
+    float streak = exp(-pow((vUv.y-0.47)*38.0,2.0)) * exp(-abs(c.x)*3.2) * uFlare; col += vec3(1.0,0.72,0.35)*streak*0.0;
+    col *= smoothstep(0.95, 0.25, r) * 0.55 + 0.45; // vignette
+    col = mix(col, col*vec3(0.96,1.0,1.06), 0.5); // cool shadows
+    col += (h(vUv*1000.0)-0.5)*0.025; gl_FragColor = vec4(col,1.0); }` });
+composer.addPass(grade);
+composer.addPass(new OutputPass());
+
+// ---------- timeline ----------
+const easeInOutSine = x => -(Math.cos(Math.PI * x) - 1) / 2;
+const startPos = V(0, 5.2, 46), endPos = V(0, 4.4, 31);
+const startLook = V(0, 6.2, -8), endLook = V(0, 6.6, -8);
+window.renderAt = (t) => { // t in [0,1]
+  const e = easeInOutSine(t);
+  camera.position.lerpVectors(startPos, endPos, e);
+  camera.lookAt(new THREE.Vector3().lerpVectors(startLook, endLook, e));
+  const global = 0.18 + 0.82 * smooth(0.0, 0.7, t);
+  ledMats.forEach((m, i) => m.emissiveIntensity = 1.6 * smooth(0.02 + (i % 5) * 0.03, 0.45 + (i % 5) * 0.03, t) + 0.15);
+  frameMats.forEach(({ m, delay, scale = 1 }) => m.emissiveIntensity = scale * (0.08 + 1.55 * smooth(0.08 + delay, 0.5 + delay, t)));
+  beams.forEach(({ b, delay, peak }) => b.set(peak * (0.08 + 0.92 * smooth(delay, delay + 0.4, t))));
+  keyLights.forEach(({ l, max }) => l.intensity = max * global);
+  const h = smooth(0.52, 0.8, t), over = 1 + 0.35 * Math.exp(-Math.pow((t - 0.8) / 0.07, 2));
+  hero.set(5.5 * h * over); hero.pool.material.uniforms.uI.value = 2.2 * h * over; heroLight.intensity = 1400 * h;
+  panelMat.emissiveIntensity = 0.55 * h;
+  dustMat.opacity = 0.3 * global; dust.rotation.y = t * 0.05;
+  grade.uniforms.uTime.value = t; grade.uniforms.uFlare.value = h * over;
+  bloom.strength = 0.45 + 0.35 * h;
+  renderer.toneMappingExposure = 0.7 + 0.15 * global;
+  composer.render();
+};
+window.ready = true;
+</script></body></html>
