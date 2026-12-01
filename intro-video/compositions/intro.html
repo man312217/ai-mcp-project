@@ -1,0 +1,217 @@
+<template>
+  <style>
+    #intro {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #060a18 0%, #0c0f24 50%, #060a18 100%);
+      overflow: hidden;
+    }
+
+    /* Dot grid background */
+    #intro-dotgrid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.18) 1.5px, transparent 1.5px);
+      background-size: 56px 56px;
+    }
+
+    /* Horizontal scan line */
+    #intro-scanline {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 540px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #6366f1 30%, #22d3ee 70%, transparent 100%);
+      z-index: 2;
+    }
+
+    /* Glow below title */
+    #intro-glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 390px;
+      height: 300px;
+      background: radial-gradient(ellipse 900px 200px at center, rgba(99,102,241,0.12) 0%, transparent 70%);
+      z-index: 1;
+    }
+
+    /* Eyebrow */
+    #intro-eyebrow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 348px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: #22d3ee;
+      z-index: 3;
+    }
+
+    /* Main title */
+    #intro-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 400px;
+      text-align: center;
+      font-size: 108px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #f1f5f9;
+      z-index: 3;
+      /* Gradient text */
+      background: linear-gradient(135deg, #e2e8f0 0%, #c7d2fe 40%, #818cf8 80%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Separator */
+    #intro-separator {
+      position: absolute;
+      left: calc(50% - 60px);
+      top: 578px;
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, #6366f1, #22d3ee);
+      border-radius: 2px;
+      z-index: 3;
+    }
+
+    /* Subtitle */
+    #intro-subtitle {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 613px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 400;
+      color: #94a3b8;
+      letter-spacing: 0.01em;
+      z-index: 3;
+    }
+
+    /* Skills pills row */
+    #intro-skills {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 164px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      z-index: 3;
+    }
+
+    .intro-pill {
+      padding: 12px 32px;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 100px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #818cf8;
+      background: rgba(99, 102, 241, 0.08);
+      letter-spacing: 0.04em;
+    }
+
+    /* Footer label */
+    #intro-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 90px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 500;
+      color: #334155;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 3;
+    }
+  </style>
+
+  <div id="intro" data-composition-id="intro" data-width="1920" data-height="1080">
+
+    <div id="intro-dotgrid" class="clip" data-start="0" data-duration="5" data-track-index="0"></div>
+    <div id="intro-glow"    class="clip" data-start="0.3" data-duration="4.7" data-track-index="1"></div>
+    <div id="intro-scanline" class="clip" data-start="0" data-duration="5" data-track-index="2"></div>
+
+    <div id="intro-eyebrow"   class="clip" data-start="0" data-duration="5" data-track-index="3">AI · VIDEO · MCP</div>
+    <h1  id="intro-title"     class="clip" data-start="0.7" data-duration="4.3" data-track-index="3">ai-mcp-project</h1>
+    <div id="intro-separator" class="clip" data-start="1.3" data-duration="3.7" data-track-index="3"></div>
+    <p   id="intro-subtitle"  class="clip" data-start="1.6" data-duration="3.4" data-track-index="3">Video &amp; Animation Toolkit for Claude Code</p>
+
+    <div id="intro-skills" class="clip" data-start="2.3" data-duration="2.7" data-track-index="4">
+      <span class="intro-pill">GSAP</span>
+      <span class="intro-pill">Three.js</span>
+      <span class="intro-pill">Remotion</span>
+      <span class="intro-pill">HyperFrames</span>
+      <span class="intro-pill">FFmpeg</span>
+    </div>
+
+    <p id="intro-footer" class="clip" data-start="2.3" data-duration="2.7" data-track-index="4">
+      github.com/man312217/ai-mcp-project
+    </p>
+
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    /* dotgrid always visible — first frame must not be empty */
+    gsap.set("#intro-dotgrid", { opacity: 1 });
+
+    tl.fromTo("#intro-scanline",
+      { scaleX: 0, transformOrigin: "left center" },
+      { scaleX: 1, duration: 0.9, ease: "power3.out" },
+      0
+    );
+
+    tl.fromTo("#intro-glow",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.8, ease: "power2.out" },
+      0.3
+    );
+
+    /* eyebrow starts visible at t=0 so the first frame is not empty */
+    gsap.set("#intro-eyebrow", { opacity: 1, y: 0 });
+
+    tl.fromTo("#intro-title",
+      { opacity: 0, filter: "blur(22px)", y: 32 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.75, ease: "power3.out" },
+      0.7
+    );
+
+    tl.fromTo("#intro-separator",
+      { scaleX: 0, transformOrigin: "center center" },
+      { scaleX: 1, duration: 0.45, ease: "power2.out" },
+      1.3
+    );
+
+    tl.fromTo("#intro-subtitle",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+      1.6
+    );
+
+    tl.fromTo("#intro-skills",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+      2.3
+    );
+
+    tl.fromTo("#intro-footer",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.4, ease: "power1.out" },
+      2.3
+    );
+
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

@@ -1,0 +1,248 @@
+<template>
+  <style>
+    #libraries {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #060a18 0%, #0c0f24 50%, #060a18 100%);
+      overflow: hidden;
+    }
+
+    #libs-dotgrid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.12) 1.5px, transparent 1.5px);
+      background-size: 56px 56px;
+    }
+
+    /* Section header */
+    #libs-header {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 190px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #22d3ee;
+    }
+
+    #libs-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 230px;
+      text-align: center;
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f1f5f9;
+    }
+
+    /* Badge base style */
+    .libs-badge {
+      position: absolute;
+      width: 500px;
+      height: 130px;
+      border-radius: 14px;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      background: rgba(13, 15, 36, 0.8);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .libs-badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .libs-badge-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .libs-badge-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: -0.01em;
+    }
+
+    .libs-badge-desc {
+      font-size: 28px;
+      font-weight: 400;
+      color: #64748b;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .libs-badge-tag {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 100px;
+      flex-shrink: 0;
+    }
+
+    /* Category colors */
+    .tag-motion { color: #818cf8; background: rgba(99,102,241,0.15); }
+    .tag-3d     { color: #c084fc; background: rgba(168,85,247,0.15); }
+    .tag-video  { color: #f472b6; background: rgba(236,72,153,0.15); }
+    .tag-edit   { color: #34d399; background: rgba(16,185,129,0.15); }
+
+    .dot-motion { background: #6366f1; }
+    .dot-3d     { background: #a855f7; }
+    .dot-video  { background: #ec4899; }
+    .dot-edit   { background: #10b981; }
+
+    /* Row 0 */
+    #libs-b0 { left: 186px; top: 348px; }
+    #libs-b1 { left: 710px; top: 348px; }
+    #libs-b2 { left: 1234px; top: 348px; }
+
+    /* Row 1 */
+    #libs-b3 { left: 186px; top: 496px; }
+    #libs-b4 { left: 710px; top: 496px; }
+    #libs-b5 { left: 1234px; top: 496px; }
+
+    /* Row 2 */
+    #libs-b6 { left: 186px; top: 644px; }
+    #libs-b7 { left: 710px; top: 644px; }
+    #libs-b8 { left: 1234px; top: 644px; }
+  </style>
+
+  <div id="libraries" data-composition-id="libraries" data-width="1920" data-height="1080">
+
+    <div id="libs-dotgrid" class="clip" data-start="0"   data-duration="5" data-track-index="0"></div>
+    <div id="libs-header"  class="clip" data-start="0.2" data-duration="4.8" data-track-index="1">TECH STACK</div>
+    <div id="libs-title"   class="clip" data-start="0.2" data-duration="4.8" data-track-index="1">Libraries Included</div>
+
+    <!-- Row 0 -->
+    <div id="libs-b0" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-motion"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">GSAP</div>
+        <div class="libs-badge-desc">Pro timelines and easing for every move</div>
+      </div>
+      <span class="libs-badge-tag tag-motion">MOTION</span>
+    </div>
+
+    <div id="libs-b1" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-motion"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">Motion</div>
+        <div class="libs-badge-desc">Springs and gestures for React &amp; JS</div>
+      </div>
+      <span class="libs-badge-tag tag-motion">MOTION</span>
+    </div>
+
+    <div id="libs-b2" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-motion"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">lottie-web</div>
+        <div class="libs-badge-desc">After Effects animations, anywhere</div>
+      </div>
+      <span class="libs-badge-tag tag-motion">MOTION</span>
+    </div>
+
+    <!-- Row 1 -->
+    <div id="libs-b3" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-3d"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">Three.js</div>
+        <div class="libs-badge-desc">The 3D engine behind most of the web</div>
+      </div>
+      <span class="libs-badge-tag tag-3d">3D</span>
+    </div>
+
+    <div id="libs-b4" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-3d"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">React Three Fiber</div>
+        <div class="libs-badge-desc">Three.js as React components</div>
+      </div>
+      <span class="libs-badge-tag tag-3d">3D</span>
+    </div>
+
+    <div id="libs-b5" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-video"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">Remotion</div>
+        <div class="libs-badge-desc">Make videos with React</div>
+      </div>
+      <span class="libs-badge-tag tag-video">VIDEO</span>
+    </div>
+
+    <!-- Row 2 -->
+    <div id="libs-b6" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-video"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">Motion Canvas</div>
+        <div class="libs-badge-desc">Code-driven explainer animations</div>
+      </div>
+      <span class="libs-badge-tag tag-video">VIDEO</span>
+    </div>
+
+    <div id="libs-b7" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-edit"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">FFmpeg</div>
+        <div class="libs-badge-desc">Universal media processing</div>
+      </div>
+      <span class="libs-badge-tag tag-edit">EDIT</span>
+    </div>
+
+    <div id="libs-b8" class="clip libs-badge" data-start="0.5" data-duration="4.5" data-track-index="2">
+      <div class="libs-badge-dot dot-video"></div>
+      <div class="libs-badge-info">
+        <div class="libs-badge-name">HyperFrames</div>
+        <div class="libs-badge-desc">Write HTML, render MP4 with Claude</div>
+      </div>
+      <span class="libs-badge-tag tag-video">VIDEO</span>
+    </div>
+
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#libs-dotgrid",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.6, ease: "power1.out" },
+      0
+    );
+
+    tl.fromTo("#libs-header",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+      0.2
+    );
+
+    tl.fromTo("#libs-title",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+      0.2
+    );
+
+    /* Stagger all 9 badges */
+    const badges = ["#libs-b0","#libs-b1","#libs-b2","#libs-b3","#libs-b4","#libs-b5","#libs-b6","#libs-b7","#libs-b8"];
+    badges.forEach(function(id, i) {
+      tl.fromTo(id,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        0.5 + i * 0.16
+      );
+    });
+
+    window.__timelines["libraries"] = tl;
+  </script>
+</template>

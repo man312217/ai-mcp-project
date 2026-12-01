@@ -1,0 +1,136 @@
+<template>
+  <style>
+    #endcard {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #060a18 0%, #0c0f24 50%, #060a18 100%);
+      overflow: hidden;
+    }
+
+    #end-dotgrid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.14) 1.5px, transparent 1.5px);
+      background-size: 56px 56px;
+    }
+
+    /* Big glow burst */
+    #end-glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 500px;
+      margin-top: -250px;
+      background: radial-gradient(ellipse 1200px 300px at center, rgba(99,102,241,0.18) 0%, transparent 70%);
+    }
+
+    /* Tagline */
+    #end-line1 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 390px;
+      text-align: center;
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #e2e8f0 0%, #c7d2fe 50%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #end-line2 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 500px;
+      text-align: center;
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #c7d2fe 0%, #818cf8 50%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Divider */
+    #end-rule {
+      position: absolute;
+      left: calc(50% - 80px);
+      top: 616px;
+      width: 160px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #6366f1 30%, #22d3ee 70%, transparent);
+      border-radius: 1px;
+    }
+
+    /* GitHub link */
+    #end-github {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 648px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 500;
+      color: #64748b;
+      letter-spacing: 0.1em;
+    }
+  </style>
+
+  <div id="endcard" data-composition-id="endcard" data-width="1920" data-height="1080">
+
+    <div id="end-dotgrid" class="clip" data-start="0"   data-duration="3" data-track-index="0"></div>
+    <div id="end-glow"    class="clip" data-start="0"   data-duration="3" data-track-index="1"></div>
+    <div id="end-line1"   class="clip" data-start="0.1" data-duration="2.9" data-track-index="2">Build Video.</div>
+    <div id="end-line2"   class="clip" data-start="0.1" data-duration="2.9" data-track-index="2">Code First.</div>
+    <div id="end-rule"    class="clip" data-start="0.3" data-duration="2.7" data-track-index="3"></div>
+    <div id="end-github"  class="clip" data-start="0.5" data-duration="2.5" data-track-index="3">github.com/man312217/ai-mcp-project</div>
+
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#end-dotgrid",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.4, ease: "power1.out" },
+      0
+    );
+
+    tl.fromTo("#end-glow",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5, ease: "power2.out" },
+      0
+    );
+
+    tl.fromTo("#end-line1",
+      { opacity: 0, y: 28, filter: "blur(12px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" },
+      0.1
+    );
+
+    tl.fromTo("#end-line2",
+      { opacity: 0, y: 28, filter: "blur(12px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" },
+      0.22
+    );
+
+    tl.fromTo("#end-rule",
+      { scaleX: 0, transformOrigin: "center center" },
+      { scaleX: 1, duration: 0.3, ease: "power2.out" },
+      0.3
+    );
+
+    tl.fromTo("#end-github",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+      0.5
+    );
+
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
