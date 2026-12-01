@@ -1,0 +1,29 @@
+{
+  "name": "ai-mcp-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/man312217/ai-mcp-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/man312217/ai-mcp-project/issues"
+  },
+  "homepage": "https://github.com/man312217/ai-mcp-project#readme",
+  "dependencies": {
+    "@motion-canvas/core": "^3.17.2",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "lottie-web": "^5.13.0",
+    "motion": "^14.14.0",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
+  }
+}
