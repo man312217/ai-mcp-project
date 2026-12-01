@@ -1,0 +1,587 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 6 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/ai-mcp-project/intro-video/compositions/endcard.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 9 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/ai-mcp-project/intro-video/compositions/intro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 12 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/ai-mcp-project/intro-video/compositions/libraries.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 9,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 6.5,
+        "selector": "#libs-b0 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 237,
+          "top": 414.5,
+          "right": 482.67,
+          "bottom": 448.5,
+          "width": 245.67,
+          "height": 34
+        },
+        "text": "Pro timelines and easing for every move",
+        "fixHint": "Text is 246px x 34px inside 246px x 34px and overflows by up to 284px; widen the text box to at least ~530px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 284
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 237,
+          "y": 414.5,
+          "width": 245.67,
+          "height": 34
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 9.389,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 6.5,
+        "selector": "#libs-b1 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 761,
+          "top": 414.5,
+          "right": 1006.67,
+          "bottom": 448.5,
+          "width": 245.67,
+          "height": 34
+        },
+        "text": "Springs and gestures for React & JS",
+        "fixHint": "Text is 246px x 34px inside 246px x 34px and overflows by up to 231px; widen the text box to at least ~477px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 231
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 761,
+          "y": 414.5,
+          "width": 245.67,
+          "height": 34
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 9.389,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 6.5,
+        "selector": "#libs-b2 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 1285,
+          "top": 414.5,
+          "right": 1530.67,
+          "bottom": 448.5,
+          "width": 245.67,
+          "height": 34
+        },
+        "text": "After Effects animations, anywhere",
+        "fixHint": "Text is 246px x 34px inside 246px x 34px and overflows by up to 215px; widen the text box to at least ~461px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 215
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 1285,
+          "y": 414.5,
+          "width": 245.67,
+          "height": 34
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 9.389,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 6.5,
+        "selector": "#libs-b3 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 237,
+          "top": 562.5,
+          "right": 567.34,
+          "bottom": 596.5,
+          "width": 330.34,
+          "height": 34
+        },
+        "text": "The 3D engine behind most of the web",
+        "fixHint": "Text is 330px x 34px inside 330px x 34px and overflows by up to 184px; widen the text box to at least ~514px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 184
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 237,
+          "y": 562.5,
+          "width": 330.34,
+          "height": 34
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 9.389,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 6.5,
+        "selector": "#libs-b4 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 761,
+          "top": 562.52,
+          "right": 1091.34,
+          "bottom": 596.52,
+          "width": 330.34,
+          "height": 34
+        },
+        "text": "Three.js as React components",
+        "fixHint": "Text is 330px x 34px inside 330px x 34px and overflows by up to 71px; widen the text box to at least ~401px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 71
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 761,
+          "y": 562.52,
+          "width": 330.34,
+          "height": 34
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 9.389,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 6.5,
+        "selector": "#libs-b5 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 1285,
+          "top": 565.5,
+          "right": 1561.03,
+          "bottom": 599.5,
+          "width": 276.03,
+          "height": 34
+        },
+        "text": "Make videos with React",
+        "fixHint": "Text is 276px x 34px inside 276px x 34px and overflows by up to 38px; widen the text box to at least ~314px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 38
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 1285,
+          "y": 565.5,
+          "width": 276.03,
+          "height": 34
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 9.389,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 6.5,
+        "selector": "#libs-b6 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 237,
+          "top": 728,
+          "right": 513.03,
+          "bottom": 762,
+          "width": 276.03,
+          "height": 34
+        },
+        "text": "Code-driven explainer animations",
+        "fixHint": "Text is 276px x 34px inside 276px x 34px and overflows by up to 170px; widen the text box to at least ~446px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 170
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 237,
+          "y": 728,
+          "width": 276.03,
+          "height": 34
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 9.389,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 7.944,
+        "selector": "#libs-b7 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 761,
+          "top": 710.5,
+          "right": 1062.5,
+          "bottom": 744.5,
+          "width": 301.5,
+          "height": 34
+        },
+        "text": "Universal media processing",
+        "fixHint": "Text is 302px x 34px inside 302px x 34px and overflows by up to 64px; widen the text box to at least ~366px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 64
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 761,
+          "y": 710.5,
+          "width": 301.5,
+          "height": 34
+        },
+        "firstSeen": 7.944,
+        "lastSeen": 9.389,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.944,
+          9.389
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 7.944,
+        "selector": "#libs-b8 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 1285,
+          "top": 710.5,
+          "right": 1561.03,
+          "bottom": 744.5,
+          "width": 276.03,
+          "height": 34
+        },
+        "text": "Write HTML, render MP4 with Claude",
+        "fixHint": "Text is 276px x 34px inside 276px x 34px and overflows by up to 218px; widen the text box to at least ~494px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 218
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/libraries.html",
+        "bbox": {
+          "x": 1285,
+          "y": 710.5,
+          "width": 276.03,
+          "height": 34
+        },
+        "firstSeen": 7.944,
+        "lastSeen": 9.389,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.944,
+          9.389
+        ]
+      }
+    ],
+    "duration": 13,
+    "samples": [
+      0.722,
+      2.167,
+      3.611,
+      5.056,
+      6.5,
+      7.944,
+      9.389,
+      10.833,
+      12.278
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 9,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.86:1; WCAG AA requires 3:1.",
+        "text": "github.com/man312217/ai-mcp-project",
+        "fg": "rgb(51,65,85)",
+        "bg": "rgb(10,13,32)",
+        "ratio": 1.86,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(84,96,112)",
+        "large": true,
+        "selector": "#intro-footer",
+        "dataAttributes": {
+          "data-start": "2.3",
+          "data-duration": "2.7",
+          "data-track-index": "4"
+        },
+        "sourceFile": "compositions/intro.html",
+        "bbox": {
+          "x": 0,
+          "y": 956,
+          "width": 1920,
+          "height": 34
+        },
+        "time": 3.611,
+        "times": [
+          3.611
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.12:1; WCAG AA requires 3:1.",
+        "text": "Build Video.",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(13,16,40)",
+        "ratio": 1.12,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(97,97,97)",
+        "large": true,
+        "selector": "#end-line1",
+        "dataAttributes": {
+          "data-start": "0.1",
+          "data-duration": "2.9",
+          "data-track-index": "2"
+        },
+        "sourceFile": "compositions/endcard.html",
+        "bbox": {
+          "x": 0,
+          "y": 390,
+          "width": 1920,
+          "height": 111
+        },
+        "time": 12.278,
+        "times": [
+          12.278
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 3:1.",
+        "text": "Code First.",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(17,20,47)",
+        "ratio": 1.16,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(99,99,99)",
+        "large": true,
+        "selector": "#end-line2",
+        "dataAttributes": {
+          "data-start": "0.1",
+          "data-duration": "2.9",
+          "data-track-index": "2"
+        },
+        "sourceFile": "compositions/endcard.html",
+        "bbox": {
+          "x": 0,
+          "y": 500,
+          "width": 1920,
+          "height": 111
+        },
+        "time": 12.278,
+        "times": [
+          12.278
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.722,
+      3.611,
+      6.5,
+      9.389,
+      12.278
+    ],
+    "checked": 65,
+    "passed": 62
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 104
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
