@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Duitku – Money Tracker</title>
+<title>Duitku – Penjejak Duit</title>
 <meta name="theme-color" content="#0f766e">
-<meta name="description" content="Track salary, commitments, daily expenses, budget and LHDN tax relief receipts.">
+<meta name="description" content="Jejak gaji, komitmen, belanja harian, bajet dan resit pelepasan cukai LHDN.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -16,21 +16,21 @@
 <body>
 <header class="top">
   <div class="month">
-    <button class="icon-btn" data-action="prev-month" aria-label="Previous month">‹</button>
+    <button class="icon-btn" data-action="prev-month" aria-label="Bulan sebelum">‹</button>
     <h1 id="monthLabel">—</h1>
-    <button class="icon-btn" data-action="next-month" aria-label="Next month">›</button>
+    <button class="icon-btn" data-action="next-month" aria-label="Bulan seterusnya">›</button>
   </div>
 </header>
 
 <main id="view" aria-live="polite"></main>
 
-<button class="fab" data-action="add-expense" aria-label="Add expense">+</button>
+<button class="fab" data-action="add-expense" aria-label="Tambah belanja">+</button>
 
-<nav class="tabs" aria-label="Main">
-  <button data-tab="home"><span>🏠</span>Home</button>
-  <button data-tab="expenses"><span>🧾</span>Spend</button>
-  <button data-tab="bills"><span>📌</span>Bills</button>
-  <button data-tab="tax"><span>🏛️</span>Tax</button>
+<nav class="tabs" aria-label="Utama">
+  <button data-tab="home"><span>🏠</span>Utama</button>
+  <button data-tab="expenses"><span>🧾</span>Belanja</button>
+  <button data-tab="bills"><span>📌</span>Komitmen</button>
+  <button data-tab="tax"><span>🏛️</span>Cukai</button>
 </nav>
 
 <dialog id="sheet"></dialog>

@@ -66,3 +66,9 @@ input.amount{font-size:1.8rem;font-weight:700}
 #toast.show{opacity:1}
 .note{font-size:.78rem;color:var(--mute);line-height:1.4}
 .split{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.b-inc{fill:var(--brand)} .b-out{fill:var(--warn)}
+.b-lbl{fill:var(--mute);font-size:11px} .b-lbl.cur{fill:var(--ink);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--mute);margin-top:8px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.legend i.b-inc{background:var(--brand)} .legend i.b-out{background:var(--warn)}

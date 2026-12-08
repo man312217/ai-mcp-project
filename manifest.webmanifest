@@ -1,7 +1,7 @@
 {
-  "name": "Duitku – Money Tracker",
+  "name": "Duitku – Penjejak Duit",
   "short_name": "Duitku",
-  "description": "Salary, commitments, expenses, budget and LHDN tax relief receipts.",
+  "description": "Gaji, komitmen, belanja, bajet dan resit pelepasan cukai LHDN.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

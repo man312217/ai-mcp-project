@@ -1,4 +1,4 @@
-# Duitku – Money Tracker (PWA)
+# Duitku – Penjejak Duit (PWA)
 
 Simple mobile-first money tracker: salary, monthly commitments, daily expenses by category,
 budgets, and receipts sorted by LHDN tax relief category. Installable and works offline.
